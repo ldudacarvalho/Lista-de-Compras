@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    --cor-principal: #A7D53A;
+    --cor-preto: #000000;
+    --cor-fundo: #F8F8F8;
+    --cor-letra: #5C5C5C;
+    --cor-hover: #8CC12B;
+    --cor-item: #E5F3B1;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--cor-fundo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#carregamento {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-principal); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    text-align: center;
+    padding: 20px;
+    color: var(--cor-preto);
+}
+
+#carregamento .carregamento-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+#carregamento .carregamento-conteudo h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+#carregamento .carregamento-conteudo p {
+    font-size: 1rem;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.spinner {
+    border: 6px solid rgba(0,0,0,0.1);
+    border-top: 6px solid var(--cor-preto);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+header {
+    background-color: var(--cor-principal);
+    width: 100%;
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--cor-preto);
+}
+
+main {
+    padding: 60px 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+main form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+main form input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    border: 2px solid var(--cor-principal);
+    background-color: var(--cor-input);
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+main form input:focus {
+    border-color: var(--cor-hover);
+    box-shadow: 0 0 8px rgba(167, 213, 58, 0.5);
+    outline: none;
+}
+
+main form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--cor-principal);
+    color: var(--cor-preto);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+main form button:hover {
+    background-color: var(--cor-hover);
+    transform: scale(1.05);
+}
+
+.undraw {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+}
+
+.undraw img {
+    width: 400px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+.caixa {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.caixa input {
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.caixa button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.caixa button#confirmar {
+    background-color: var(--cor-principal);
+    color: var(--cor-preto);
+}
+
+.caixa button#cancelar {
+    background-color: #ccc;
+}
+
+.lista-itens {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #E8E8E8;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    font-size: 1rem;
+    color: var(--cor-letra);
+}
+
+.item span {
+    margin-right: 10px;
+}
+
+.item button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.checkbox-item {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--cor-principal); 
+}
+
+.total-compra {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--cor-principal);
+    color: var(--cor-preto);
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 2000;
+}
+
+.total-compra img {
+    width: 44px;
+}
+
+@media screen and (max-width: 460px) {
+    header h1 {
+        font-size: 1.3rem;
+        text-align: center;
+        padding: 0 10px;
+    }
+    
+    main {
+        padding: 30px 15px;
+    }
+    
+    .undraw img {
+        width: 300px;
+        max-width: 100%;
+    }
+    
+    .caixa {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .total-compra img {
+        width: 36px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    header h1 {
+        font-size: 1.2rem; 
+    }
+    
+    main {
+        padding: 25px 12px; 
+    }
+    
+    main form {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    main form input {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    main form button {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .undraw img {
+        width: 280px; 
+    }
+    
+    .caixa {
+        width: 92%; 
+        padding: 18px; 
+    }
+    
+    .caixa input {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .caixa button {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .lista-itens {
+        gap: 8px;
+    }
+    
+    .item {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .item button {
+        padding: 4px 6px;
+        font-size: 0.8rem;
+    }
+}

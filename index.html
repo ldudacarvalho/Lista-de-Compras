@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de mercado</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="carregamento">
+    <div class="carregamento-conteudo">
+        <h1>Listou</h1>
+        <p>Organize suas compras de forma prática! Adicione itens à sua lista, marque o que já comprou e confira o total. Pronto para facilitar o seu mercado.</p>
+        <div class="spinner"></div>
+    </div>
+</div>
+    <header>
+        <h1>Sua lista de mercado</h1>
+    </header>
+    <main>
+        <form id="form" onsubmit="digitarItem(event)">
+            <input type="text" id="nome" placeholder="Escreva seu item">
+            <button type="submit">Adicionar</button>
+        </form>
+        <div class="undraw">
+            <img src="imagens/undraw.svg" alt="Imagem de undraw lista de compras">
+        </div>
+    </main>
+    <script src="index.js"></script>
+</body>
+
+</html>
